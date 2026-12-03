@@ -54,6 +54,24 @@ html {
 	--sl-content-pad-x: 1.5rem;
 }
 
+/* Small screens, such as the Titan 2 Elite's short, square one: a slimmer top bar and smaller headings,
+ * so more of the page fits. */
+@media (max-width: 49.99rem) {
+	:root,
+	:root[data-theme='light'] {
+		--sl-text-h1: 1.875rem;
+		--sl-text-h2: 1.25rem;
+		--sl-text-h3: 1.0625rem;
+		--sl-mobile-toc-height: 2.75rem;
+		--sl-nav-height: 3.5rem;
+		--sl-nav-pad-x: 1.25rem;
+		--sl-sidebar-pad-x: 1.25rem;
+		--sl-content-pad-x: 1.25rem;
+		--sl-menu-button-size: 1.25rem;
+		--sl-nav-gap: 1.125rem;
+	}
+}
+
 
 /* Wide screens: the mockup's columns. Sidebar 224px and article 760px, with 32px page margins. */
 @media (min-width: 50rem) {
@@ -122,8 +140,8 @@ site-search button[data-open-modal]::before {
 		color: #ffffff;
 	}
 	site-search button[data-open-modal]::before {
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 }
 
@@ -236,10 +254,10 @@ site-search button[data-open-modal]::before {
 		line-height: 1.625rem;
 	}
 	.sl-markdown-content h2:not(.not-content *) {
-		margin-top: 2.75rem;
+		margin-top: 2.25rem;
 	}
 	.sl-markdown-content > h2:first-child {
-		margin-top: 2.5rem;
+		margin-top: 2rem;
 	}
 	.sl-markdown-content :is(h2, h3) + * {
 		margin-top: 0.625rem;
@@ -304,7 +322,7 @@ mobile-starlight-toc summary {
 	padding: 0 var(--sl-content-pad-x);
 	border-bottom: 0;
 	cursor: pointer;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	user-select: none;
 }
 mobile-starlight-toc .toggle {
@@ -322,8 +340,8 @@ mobile-starlight-toc:has(a[href='#_top'][aria-current='true']) .display-current 
 }
 mobile-starlight-toc .caret {
 	order: 1;
-	width: 1.25rem;
-	height: 1.25rem;
+	width: 1.125rem;
+	height: 1.125rem;
 	flex-shrink: 0;
 	margin-left: auto;
 	color: var(--sl-color-gray-2);
@@ -355,7 +373,7 @@ mobile-starlight-toc .dropdown a {
 	padding-block: 0.5rem;
 	padding-inline: var(--sl-content-pad-x);
 	color: var(--sl-color-gray-2);
-	font-size: 1rem;
+	font-size: 0.9375rem;
 	line-height: 1.5rem;
 }
 mobile-starlight-toc .dropdown a[aria-current='true'] {
@@ -365,8 +383,8 @@ mobile-starlight-toc .dropdown a[aria-current='true'] {
 
 /* Menu button: the same size as the search icon */
 .sl-menu-button svg {
-	width: 1.5rem;
-	height: 1.5rem;
+	width: 1.25rem;
+	height: 1.25rem;
 }
 
 /* Previous and next: a small grey label over the page name, no arrows */
@@ -433,8 +451,14 @@ footer .meta:not(:has(*)) {
 .sl-markdown-content th:first-child {
 	color: var(--sl-color-gray-2);
 }
+/* The menu button is the icon's size, so it lines up with the other icons. Padding with a matching
+ * negative margin keeps the area you touch bigger than the icon. */
 .sl-menu-button {
-	padding: 0.25rem;
+	justify-content: center;
+	align-items: center;
+	box-sizing: content-box;
+	padding: 0.375rem;
+	margin: -0.375rem;
 }
 
 /* Search: one dark panel, a plain field, and a simple list of results */
