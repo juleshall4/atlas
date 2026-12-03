@@ -1,3 +1,18 @@
 # Files in /_astro/ have a hash in their name, so browsers can keep them for good.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Search files with a hash in their name never change, so browsers can keep them too.
+# The rest change with each deploy, so browsers keep them for an hour.
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/*.pf_meta
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/*.pagefind
+  Cache-Control: public, max-age=3600
+/pagefind/*.js
+  Cache-Control: public, max-age=3600
+/pagefind/*.css
+  Cache-Control: public, max-age=3600
