@@ -89,3 +89,19 @@ const css = [
 	window.addEventListener('scroll', schedule, { passive: true });
 	window.addEventListener('resize', schedule);
 </script>
+
+<script>
+	// Pagefind's search field is a plain text field, so Chrome treats it as a form field and shows its
+	// password, card and address bar above the keyboard. Mark it as a search field once it exists.
+	const quiet = () => {
+		const input = document.querySelector<HTMLInputElement>('#starlight__search input');
+		if (!input) return false;
+		input.type = 'search';
+		input.autocomplete = 'off';
+		return true;
+	};
+	if (!quiet()) {
+		const observer = new MutationObserver(() => quiet() && observer.disconnect());
+		observer.observe(document.documentElement, { childList: true, subtree: true });
+	}
+</script>

@@ -499,6 +499,15 @@ site-search .dialog-frame {
 	font-weight: 400;
 	outline: none;
 }
+/* Pagefind has its own clear button, so hide the one browsers add to search fields */
+#starlight__search .pagefind-ui__search-input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+	appearance: none;
+}
+#starlight__search .pagefind-ui__search-input {
+	-webkit-appearance: none;
+	appearance: none;
+}
 #starlight__search .pagefind-ui__search-input::placeholder {
 	color: #5a5a5e;
 }
