@@ -124,7 +124,7 @@ class Strip(
         render()
     }
 
-    fun heard(level: Float) = waveform.add(level)
+    fun heard(level: Float, speaking: Boolean) = waveform.add(level, speaking)
 
     fun writing() {
         waveform.writing = true

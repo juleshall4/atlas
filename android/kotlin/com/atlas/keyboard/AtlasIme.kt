@@ -983,8 +983,8 @@ class AtlasIme : InputMethodService() {
         contact.cancelActive()
         haptics.click()
         val started = Dictation(this, object : Dictation.Listener {
-            override fun heard(level: Float) {
-                strip?.heard(level)
+            override fun heard(level: Float, speaking: Boolean) {
+                strip?.heard(level, speaking)
             }
 
             override fun writing() {

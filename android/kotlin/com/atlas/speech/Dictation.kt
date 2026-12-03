@@ -28,8 +28,8 @@ import kotlin.math.sqrt
  */
 class Dictation(private val context: Context, private val listener: Listener) {
     interface Listener {
-        /** How loud the last frame was, from 0 to 1. */
-        fun heard(level: Float)
+        /** How loud the last frame was, from 0 to 1, and whether speech has started yet. */
+        fun heard(level: Float, speaking: Boolean)
         /** Listening ended, and Atlas is turning the speech into text. */
         fun writing()
         /** The text, or null when nothing was said. */
@@ -107,8 +107,9 @@ class Dictation(private val context: Context, private val listener: Listener) {
                     sum += sample * sample
                 }
                 val level = if (filled == 0) 0f else sqrt(sum / filled).toFloat()
-                post { listener.heard(level) }
-                when (endpoint.frame(level)) {
+                val state = endpoint.frame(level)
+                post { listener.heard(level, state != Endpoint.State.Waiting) }
+                when (state) {
                     Endpoint.State.Finished -> break
                     Endpoint.State.Silent -> return post { listener.done(null) }
                     else -> Unit
