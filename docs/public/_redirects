@@ -6,7 +6,13 @@
 /audio/* /atlas/audio/:splat 301
 /help/* /atlas/help/:splat 301
 
-/downloads /atlas/downloads/ 301
-/downloads/ /atlas/downloads/ 301
+# Downloads has a page for each feature, with no page of its own.
+/downloads /atlas/downloads/speech/ 301
+/downloads/ /atlas/downloads/speech/ 301
 /downloads/speech /atlas/downloads/speech/ 301
 /downloads/speech/ /atlas/downloads/speech/ 301
+/atlas/downloads /atlas/downloads/speech/ 302
+/atlas/downloads/ /atlas/downloads/speech/ 302
+
+# There is no home page. Each app has its own guide.
+/ /atlas/ 302
