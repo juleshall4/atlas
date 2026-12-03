@@ -2,9 +2,6 @@ import { Canvas, CanvasPath, Row, Screen, Section, SettingsChoices, Stack, Text,
 import { arrowOutward } from "ink/icons";
 import { addSpeechModel, speechPage, state, update, type State } from "../../../lib/atlas";
 
-export const speechModelLabel = ({ speechModel, speechModels }: State) =>
-  speechModels.find(({ id }) => id === speechModel)?.name ?? "None";
-
 /** Starts an import after a file is picked. A new model is chosen once it is added. */
 export async function addDownloaded(from: "model" | "failure") {
   try {

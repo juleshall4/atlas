@@ -4,7 +4,6 @@ import { allowMicrophone, saveDetails, state, update, type State } from "../../l
 import { liftLabel } from "./lift";
 import { setupDone, setupLeft } from "./setup";
 import { skinToneLabel } from "./skin-tone";
-import { speechModelLabel } from "./speech";
 import { spellingLabel } from "./spelling";
 import { tapKeysLabel } from "./tap-keys";
 import { vibrationLabel } from "./vibration";
@@ -53,7 +52,7 @@ export default function Keyboard() {
         onChange={speechToText => save.run({ speechToText })} />
       {settings.speechToText && <>
         {!settings.microphone && <Field label="Allow microphone" onPress={() => void allowMicrophone()} />}
-        <Field label="Model" href="/settings/speech">{speechModelLabel(settings)}</Field>
+        <Field label="Model" href="/settings/speech">{settings.speechModel ? undefined : "None"}</Field>
       </>}
     </Section>
     <Section title="Touchpad">
