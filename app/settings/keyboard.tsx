@@ -34,7 +34,7 @@ export default function Keyboard() {
       <Field label="Spelling" href="/settings/spelling">{spellingLabel(settings)}</Field>
       <Field label="Emoji skin tone" href="/settings/skin-tone">{skinToneLabel(settings)}</Field>
       <Field label="Your words" href="/settings/data">{wordsLabel(settings)}</Field>
-      <Toggle label="Autosuggestions" value={settings.details.autosuggestions}
+      <Toggle label="Auto-suggestions" value={settings.details.autosuggestions}
         onChange={autosuggestions => switchDetails.run({ ...settings.details, autosuggestions })} />
       {settings.details.autosuggestions && <Field label="Your details" href="/settings/details">{detailsLabel(settings)}</Field>}
     </Section>

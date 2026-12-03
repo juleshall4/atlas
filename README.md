@@ -50,7 +50,7 @@ Atlas also improves normal typing on the physical keys, with or without swipe ty
 - **Spelling corrections:** British or American English.
 - **Auto-capitalisation:** Capitals at the start of each sentence.
 - **Auto-punctuation:** Fixes "i" to "I", "dont" to "don't" and stray spaces before punctuation.
-- **Your details:** Save up to 3 email addresses and a phone number. Atlas shows them in forms and as you start to type them.
+- **Auto-suggestions:** Save up to 3 email addresses and a phone number. Atlas suggests them in forms and as you start to type them.
 - **Emoji:** Press Sym, then type a word to search.
 - **Cursor control:** Rest on the space bar, then slide left or right.
 
