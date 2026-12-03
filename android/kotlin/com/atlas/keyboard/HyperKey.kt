@@ -4,7 +4,7 @@ import android.view.KeyEvent
 
 /**
  * Hyper plus a letter opens that letter's app. Hold Hyper and push the letter, or tap Hyper and push the
- * letter within [TAP_MILLIS]. Two Hyper presses within [Modifiers.DOUBLE_PRESS_MILLIS] start speech to text.
+ * letter within [TAP_MILLIS]. Two Hyper presses within [TWICE_MILLIS] start speech to text.
  * Hyper itself never reaches apps, and a letter that Hyper takes never types, even with no app set.
  */
 class HyperKey {
@@ -22,8 +22,8 @@ class HyperKey {
     private var held = false
     /** The letter was pushed while Hyper was held, so letting go of Hyper does not make it ready again. */
     private var usedWhileHeld = false
-    /** This press of Hyper was the second tap, so letting go does nothing. */
-    private var cancelling = false
+    /** This press of Hyper started speech to text, so letting go does nothing. */
+    private var twice = false
     private var tappedUntil = Long.MIN_VALUE
     private var pressedAt = 0L
     private val taken = HashSet<Int>()
@@ -51,16 +51,17 @@ class HyperKey {
             usedWhileHeld = false
             val sincePress = time - pressedAt
             pressedAt = time
-            if (time <= tappedUntil) {
+            // A slower second press is a new tap, so a letter after it still opens an app.
+            if (time <= tappedUntil && sincePress in 0L until TWICE_MILLIS) {
                 tappedUntil = Long.MIN_VALUE
-                cancelling = true
-                if (sincePress in 0L until Modifiers.DOUBLE_PRESS_MILLIS) return Action.Twice
+                twice = true
+                return Action.Twice
             }
             return Action.Take
         }
         held = false
-        val tap = !usedWhileHeld && !cancelling
-        cancelling = false
+        val tap = !usedWhileHeld && !twice
+        twice = false
         if (tap) tappedUntil = time + TAP_MILLIS
         return Action.Take
     }
@@ -69,7 +70,7 @@ class HyperKey {
     fun reset() {
         held = false
         usedWhileHeld = false
-        cancelling = false
+        twice = false
         tappedUntil = Long.MIN_VALUE
         taken.clear()
     }
@@ -77,5 +78,7 @@ class HyperKey {
     companion object {
         /** Time from letting go of a tapped Hyper to the letter. Vim and leader keys use the same. */
         const val TAP_MILLIS = 1000L
+        /** Time between the presses of a double press. A physical key is slower to press twice than a screen. */
+        const val TWICE_MILLIS = 500L
     }
 }

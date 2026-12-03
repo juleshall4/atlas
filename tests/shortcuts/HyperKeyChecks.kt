@@ -47,14 +47,16 @@ fun main() {
     Keys().run {
         down(HYPER, 0)
         up(HYPER, 50)
-        check("tap twice: second press within 300 ms", down(HYPER, 299), Action.Twice)
+        check("tap twice: second press within 500 ms", down(HYPER, 499), Action.Twice)
         check("tap twice: release is taken", up(HYPER, 350), Action.Take)
         check("tap twice: letter types", down(S, 400), Action.Pass)
     }
     Keys().run {
         down(HYPER, 0)
         up(HYPER, 250)
-        check("tap twice: 300 ms between presses is too slow", down(HYPER, 300), Action.Take)
+        check("tap twice: 500 ms between presses is too slow", down(HYPER, 500), Action.Take)
+        up(HYPER, 550)
+        check("tap twice: the slow press is a new tap", down(S, 600), Action.Open('S'))
     }
     Keys().run {
         down(HYPER, 0)
