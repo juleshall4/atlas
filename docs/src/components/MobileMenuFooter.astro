@@ -1,7 +1,7 @@
 ---
 import { appFor, sponsor } from '../apps';
 
-// The top bar has no room for these links on small screens, so the menu shows them.
+// The top bar has no room for these links on very small screens, so the menu shows them.
 const current = appFor(Astro.url.pathname);
 ---
 
@@ -22,5 +22,11 @@ const current = appFor(Astro.url.pathname);
 	.links a {
 		color: var(--sl-color-gray-2);
 		text-decoration: none;
+	}
+	/* From this width the top bar shows them as icons. */
+	@media (min-width: 30rem) {
+		.links {
+			display: none;
+		}
 	}
 </style>
