@@ -32,6 +32,10 @@ The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pr
 
 ### Speech to text
 
+<p align="center">
+  <img src="assets/demos/speech.gif" height="290" alt="Pressing Fn twice, speaking while a waveform moves in the strip, then 'Running ten minutes late, see you at the station.' appears">
+</p>
+
 Press Fn twice and speak. Atlas types what you say. It works without the internet, so everything you say stays on your phone.
 
 Download a speech model from the [guide](https://apps.julian-hall.com/atlas/downloads/speech/), then add it in **Keyboard**. Some models understand more than 20 European languages, as well as English.
@@ -40,6 +44,10 @@ Download a speech model from the [guide](https://apps.julian-hall.com/atlas/down
 
 <p align="center">
   <img src="assets/demos/typing.gif" height="290" alt="Typing 'i dont think pineapple belongs on pizza' with corrections, suggestions and a double-space full stop">
+  <img src="assets/demos/details.gif" height="290" alt="Typing 'Email me at sam.' and touching the saved email address in the strip, then typing '0770' and touching the saved phone number">
+</p>
+
+<p align="center">
   <img src="assets/demos/emoji.gif" height="290" alt="Pressing Sym, swiping down to hands and across two pages to add 🤙 to 'Call me later'">
   <img src="assets/demos/cursor.gif" height="290" alt="Moving the cursor with the space bar to add a word mid-sentence">
 </p>
