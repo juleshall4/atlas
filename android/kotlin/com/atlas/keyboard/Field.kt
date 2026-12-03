@@ -57,6 +57,8 @@ data class Field(
     val numbers: Boolean = false,
     /** The detail the field asks for, such as an email address, which the strip offers from Your details. */
     val detail: Details.Kind? = null,
+    /** Your details are offered once you start typing one, though the field does not ask for it. */
+    val typedDetails: Boolean = false,
 ) {
     companion object {
         val None = Field(words = false, suggestions = false, learning = false, fullStops = false, starters = false,
@@ -95,7 +97,8 @@ data class Field(
             return Field(words = !password, suggestions = !password && !email && (!url || search) && !noSuggestions,
                 learning = !password && !address && !private && !filter && !noSuggestions,
                 fullStops = !password && !address && !filter, starters = search, capitals = capitals,
-                corrections = !password && !address && !filter && !noSuggestions, detail = detail)
+                corrections = !password && !address && !filter && !noSuggestions, detail = detail,
+                typedDetails = !password && detail == null)
         }
     }
 }

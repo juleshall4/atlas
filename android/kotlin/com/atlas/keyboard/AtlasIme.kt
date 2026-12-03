@@ -170,13 +170,14 @@ class AtlasIme : InputMethodService() {
         touchpad = Touchpad(getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY))
         editor = ConnectionEditor(::getCurrentInputConnection, ::getCurrentInputEditorInfo,
             { delay, action -> main.postDelayed(action, delay) })
-        composer = Composer(editor, EngineWords(SwipeTyping.get(this)),
+        val words = EngineWords(SwipeTyping.get(this))
+        composer = Composer(editor, words,
             { delay, action -> main.postDelayed(action, delay) }, ::clearSettlements,
             { TypingSettings.autoCapitalise(this) }, { TypingSettings.autoPunctuation(this) },
-            { kind -> details.values(kind) }) { words ->
-            shown = words
+            { kind -> details.values(kind) }, { before -> Details.typed(details, before, words::startsWord) }) { shown ->
+            this.shown = shown
             strip?.details = composer.showingDetails
-            strip?.words = words
+            strip?.words = shown
             strip?.showSuggestions = showSuggestions()
         }
         // The firmware hands touchpad events to the topmost window titled "InputMethod", which is this
@@ -247,7 +248,7 @@ class AtlasIme : InputMethodService() {
         field = if (editing) Field.of(info.inputType, info.imeOptions, info.hintText) else Field.None
         // Typing your details into Atlas shows no suggestion bar and teaches nothing.
         if (info.packageName == packageName && field.detail != null)
-            field = field.copy(suggestions = false, learning = false, detail = null)
+            field = field.copy(suggestions = false, learning = false, detail = null, typedDetails = false)
         details = Details.saved(this)
         inLauncher = editing && info.packageName == launcherPackage()
         contact.releaseKeys()

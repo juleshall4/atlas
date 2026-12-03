@@ -18,6 +18,9 @@ fun main() {
     check("message corrects", message.corrections, true)
     check("message suggests", message.suggestions, true)
     check("plain text capitals", field(TEXT).capitals, Capitals.None)
+    check("message offers typed details", message.typedDetails, true)
+    check("password hides typed details", field(TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD).typedDetails, false)
+    check("email field offers its own details", field(TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).typedDetails, false)
 
     // The strongest capital hint wins.
     check("name capitals", field(TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES).capitals,

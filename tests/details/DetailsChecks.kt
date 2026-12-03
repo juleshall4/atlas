@@ -37,4 +37,28 @@ fun main() {
     val saved = Details.Saved(emails, "")
     check("emails offered", saved.values(Kind.Email), emails)
     check("empty phone offers nothing", saved.values(Kind.Phone), emptyList<String>())
+
+    // Typed in any field: offered once it cannot be the start of a word, and only when typed exactly.
+    val mine = Details.Saved(listOf("juleshall@example.com", "jo.smith@work.com"), "07700 900123")
+    val wordStarts = setOf("j", "ju", "jul", "jule", "jules", "jo")
+    fun typed(before: String) = Details.typed(mine, before) { prefix -> prefix.lowercase() in wordStarts }?.let { it.length to it.values }
+    check("word start offers nothing", typed("hi jule"), null)
+    check("whole word offers nothing", typed("jules"), null)
+    check("past any word", typed("mail juleshal"), 8 to listOf("juleshall@example.com"))
+    check("capital start", typed("Juleshal"), 8 to listOf("juleshall@example.com"))
+    check("typo offers nothing", typed("jlehall"), null)
+    check("letters after a word offer nothing", typed("xjuleshal"), null)
+    check("dot is not a word", typed("jo."), 3 to listOf("jo.smith@work.com"))
+    check("at sign is not a word", typed("juleshall@"), 10 to listOf("juleshall@example.com"))
+    check("in brackets", typed("(juleshal"), 8 to listOf("juleshall@example.com"))
+    check("one letter offers nothing", typed("x j"), null)
+    check("finished address offers nothing", typed("juleshall@example.com"), null)
+    check("phone after four digits", typed("call 0770"), 4 to listOf("07700 900123"))
+    check("phone with spacing", typed("call 07700 9"), 7 to listOf("07700 900123"))
+    check("phone with dashes", typed("077-009"), 7 to listOf("07700 900123"))
+    check("three digits offer nothing", typed("call 077"), null)
+    check("other number offers nothing", typed("call 0780"), null)
+    check("digits inside a word offer nothing", typed("abc0770"), null)
+    check("finished number offers nothing", typed("0770090012 3"), null)
+    check("no phone saved", Details.typed(Details.Saved(emptyList(), ""), "0770") { false }, null)
 }

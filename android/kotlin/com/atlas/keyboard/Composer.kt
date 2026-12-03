@@ -59,6 +59,8 @@ class Composer(
     private val autoPunctuation: () -> Boolean,
     /** The saved values for a detail, such as your email addresses. */
     private val details: (Details.Kind) -> List<String>,
+    /** The detail that the text before the cursor starts, in a field that does not ask for one. */
+    private val typedDetail: (String) -> Details.Typed?,
     private val show: (List<String>) -> Unit,
 ) {
     private data class Selection(val start: Int, val end: Int)
@@ -95,8 +97,8 @@ class Composer(
         class Typed(val prefix: String, val trailingSpace: Boolean, val snapshot: Snapshot,
                     override val alternatives: List<String>) : Composition
 
-        /** Values from Your details that finish the field's text, which ends at the cursor. */
-        class Detail(val snapshot: Snapshot, override val alternatives: List<String>) : Composition
+        /** Values from Your details that finish the last [typed] characters before the cursor. */
+        class Detail(val snapshot: Snapshot, override val alternatives: List<String>, val typed: Int) : Composition
 
         /** The cursor is in an earlier swiped word, [before] and [after] letters from its ends. */
         data class Recalled(val word: Remembered, val before: Int, val after: Int, val snapshot: Snapshot) : Composition {
@@ -804,10 +806,10 @@ class Composer(
                 }
             }
             is Composition.Detail -> {
-                if (anchor != current.snapshot || anchor.selected) return
+                if (anchor != current.snapshot || anchor.selected || before.length < current.typed) return
                 invalidate(false)
                 // The value replaces what you typed of it, with its own capitals.
-                if (!edit(before.length, chosen)) return
+                if (!edit(current.typed, chosen)) return
                 composition = Composition.None
                 manualWord.clear()
                 confirmState(snapshot(), predictNow = true)
@@ -1133,10 +1135,16 @@ class Composer(
             val matches = if (after.isEmpty()) Details.matches(details(detail), before) else emptyList()
             // A text field labelled as a phone number that matches nothing still gets word suggestions.
             if (matches.isNotEmpty() || !field.suggestions) {
-                composition = Composition.Detail(anchor, matches)
+                composition = Composition.Detail(anchor, matches, before.length)
                 show(matches)
                 return
             }
+        }
+        // A detail you have clearly started takes the place of word suggestions, which could only be typo fixes.
+        if (field.typedDetails && after.firstOrNull()?.isWhitespace() != false) typedDetail(before)?.let { typed ->
+            composition = Composition.Detail(anchor, typed.values, typed.length)
+            show(typed.values)
+            return
         }
         if (!field.suggestions) {
             show(emptyList())
