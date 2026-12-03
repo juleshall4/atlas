@@ -106,15 +106,22 @@ site-search button[data-open-modal]:hover {
 site-search button[data-open-modal] > :is(span, kbd) {
 	display: none !important;
 }
+/* Starlight's magnifier is from a different set, so draw one that matches the header icons */
 site-search button[data-open-modal] svg {
+	display: none;
+}
+site-search button[data-open-modal]::before {
+	content: '';
 	width: 1.25rem;
 	height: 1.25rem;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (max-width: 49.99rem) {
 	site-search button[data-open-modal] {
 		color: #ffffff;
 	}
-	site-search button[data-open-modal] svg {
+	site-search button[data-open-modal]::before {
 		width: 1.5rem;
 		height: 1.5rem;
 	}
