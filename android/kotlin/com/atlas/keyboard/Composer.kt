@@ -408,9 +408,11 @@ class Composer(
             recognitionSnapshot = null
             pendingInput.removeFirst()
             if (recognition.words.isNotEmpty()) {
-                val sentenceCase = field.sentenceCapitalisation && autoCapitalise()
+                val capitalise = autoCapitalise()
+                val sentenceCase = field.capitals == Capitals.Sentences && capitalise
                 val choices = recognition.words.map {
-                    SwipeTyping.capitalise(it, context + leadingSpace, pending.metaState, false, sentenceCase)
+                    val word = SwipeTyping.capitalise(it, context + leadingSpace, pending.metaState, false, sentenceCase)
+                    if (capitalise) field.capitals.word(word) else word
                 }
                 val word = choices.first()
                 val inserted = leadingSpace + word + if (trailingSpace) " " else ""
@@ -471,9 +473,12 @@ class Composer(
         } else null
         val replaced = (if (dropsSpace) 1 else 0) + (respelled?.first?.length ?: 0)
         val prefix = if (letterTap && !anchor.selected) SwipeTyping.prefix(before.orEmpty()) else ""
-        val cased = if (before == null || !field.sentenceCapitalisation || !autoCapitalise()) text
-        else if (shifted) SwipeTyping.uncapitalise(text, before + prefix)
-        else SwipeTyping.capitalise(text, before + prefix)
+        val cased = when {
+            before == null || !autoCapitalise() -> text
+            field.capitals != Capitals.Sentences -> field.capitals.letter(text, before + prefix, shifted)
+            shifted -> SwipeTyping.uncapitalise(text, before + prefix)
+            else -> SwipeTyping.capitalise(text, before + prefix)
+        }
         val typed = if (letterTap) "$prefix$cased " else cased
         if (!edit(replaced, (respelled?.second ?: "") + typed)) return
         if (!letterTap) checkLookAlike()
@@ -930,8 +935,10 @@ class Composer(
         val word = original.word
         if (word.length > 2 && word == word.uppercase() && word != word.lowercase()) return replacement.uppercase()
         val shifted = word.first().isUpperCase() && !word.lowercase().startsWith("i'")
-        val sentenceCase = field.sentenceCapitalisation && autoCapitalise()
-        return SwipeTyping.capitalise(replacement, original.context, 0, shifted, sentenceCase)
+        val capitalise = autoCapitalise()
+        val sentenceCase = field.capitals == Capitals.Sentences && capitalise
+        val cased = SwipeTyping.capitalise(replacement, original.context, 0, shifted, sentenceCase)
+        return if (capitalise && !word.first().isLowerCase()) field.capitals.word(cased) else cased
     }
 
     private fun replaceLookAlike(earlier: HeldWord, replacement: String, following: String, start: Int, anchor: Snapshot) {
@@ -1142,9 +1149,13 @@ class Composer(
         val cancelled = AtomicBoolean(false)
         completion = cancelled
         completionSnapshot = anchor
-        words.complete(context, cancelled, field.sentenceCapitalisation) { suggestions ->
+        words.complete(context, cancelled, field.capitals == Capitals.Sentences) { completions ->
             if (cancelled.get() || current != epoch || snapshot() != anchor) return@complete
-            composition = Composition.Typed(TypedPredictions.prefix(context), trailingSpace, anchor, suggestions)
+            val prefix = TypedPredictions.prefix(context)
+            // A word started in lowercase with Shift keeps its lowercase suggestions.
+            val suggestions = if (!autoCapitalise() || prefix.firstOrNull()?.isLowerCase() == true) completions
+                else completions.map(field.capitals::word)
+            composition = Composition.Typed(prefix, trailingSpace, anchor, suggestions)
             show(suggestions)
         }
     }

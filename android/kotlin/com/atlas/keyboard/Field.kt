@@ -2,6 +2,40 @@ package com.atlas.keyboard
 
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
+import java.util.Locale
+
+/** Which letters the field asks to be capitals. */
+enum class Capitals {
+    None, Sentences, Words, Letters;
+
+    /** A whole word as the field asks for it. Sentence capitals depend on the sentence, so they are left to the caller. */
+    fun word(word: String): String = when (this) {
+        Words -> word.replaceFirstChar { it.titlecase(Locale.UK) }
+        Letters -> word.uppercase(Locale.UK)
+        else -> word
+    }
+
+    /**
+     * Typed [text] after [before], which may be several keys that arrived together.
+     * One press of Shift ([shifted]) gives lowercase where the first capital would come.
+     */
+    fun letter(text: String, before: String, shifted: Boolean): String {
+        var previous = before.lastOrNull()
+        return buildString {
+            text.forEachIndexed { i, c ->
+                val capital = this@Capitals == Letters || this@Capitals == Words && startsWord(previous)
+                append(when {
+                    !capital -> c.toString()
+                    shifted && i == 0 -> c.lowercase(Locale.UK)
+                    else -> c.uppercase(Locale.UK)
+                })
+                previous = c
+            }
+        }
+    }
+
+    private fun startsWord(previous: Char?) = previous == null || previous.isWhitespace() || previous in "([{\"“‘"
+}
 
 /** What the focused text field allows. */
 data class Field(
@@ -15,14 +49,14 @@ data class Field(
     val fullStops: Boolean,
     /** A search bar that is empty or fully selected shows starter words. */
     val starters: Boolean,
-    /** Sentences may start with a capital letter. */
-    val sentenceCapitalisation: Boolean,
+    /** Which letters become capitals by themselves. */
+    val capitals: Capitals,
     /** The detail the field asks for, such as an email address, which the strip offers from Your details. */
     val detail: Details.Kind? = null,
 ) {
     companion object {
         val None = Field(words = false, suggestions = false, learning = false, fullStops = false, starters = false,
-            sentenceCapitalisation = false)
+            capitals = Capitals.None)
 
         fun of(inputType: Int, imeOptions: Int, hint: CharSequence? = null): Field {
             val detail = Details.kind(inputType, hint)
@@ -39,10 +73,16 @@ data class Field(
             val private = imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0
             // Browsers often give search bars the URL type.
             val search = url && inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS == 0
+            val capitals = when {
+                password || address -> Capitals.None
+                inputType and InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS != 0 -> Capitals.Letters
+                inputType and InputType.TYPE_TEXT_FLAG_CAP_WORDS != 0 -> Capitals.Words
+                inputType and InputType.TYPE_TEXT_FLAG_CAP_SENTENCES != 0 -> Capitals.Sentences
+                else -> Capitals.None
+            }
             return Field(words = !password, suggestions = !password && !email && (!url || search),
                 learning = !password && !address && !private,
-                fullStops = !password && !address, starters = search,
-                sentenceCapitalisation = !password && !address && inputType and InputType.TYPE_TEXT_FLAG_CAP_SENTENCES != 0,
+                fullStops = !password && !address, starters = search, capitals = capitals,
                 detail = detail)
         }
     }
