@@ -3,30 +3,30 @@
  * One version on What's new. The latest shows open as a card. Older versions are rows in an
  * EarlierVersions list that open when you click them.
  * Example: <Release version="2.0.0" date="14 November 2026" summary="..." latest>...</Release>
+ * An upcoming version shows like the latest, with no date or GitHub link until it is released.
  */
 interface Props {
 	version: string;
-	date: string;
+	date?: string;
 	summary: string;
 	latest?: boolean;
+	upcoming?: boolean;
 }
 
-const { version, date, summary, latest = false } = Astro.props;
+const { version, date, summary, latest = false, upcoming = false } = Astro.props;
 // Matches the old heading anchors, such as #version-200, which the app and home page link to.
 const id = `version-${version.replaceAll('.', '')}`;
 const github = `https://github.com/juleshall4/atlas/releases/tag/v${version}`;
 ---
 
 {
-	latest ? (
+	latest || upcoming ? (
 		<section id={id} class="release latest not-content">
 			<div class="head">
 				<div class="title">
-					<h2>
-						<a href={github}>Version {version}</a>
-					</h2>
-					<span class="tag">Latest</span>
-					<span class="date">{date}</span>
+					<h2>{upcoming ? `Version ${version}` : <a href={github}>Version {version}</a>}</h2>
+					<span class="tag">{upcoming ? 'Coming soon' : 'Latest'}</span>
+					{date && <span class="date">{date}</span>}
 				</div>
 				<p class="summary">{summary}</p>
 			</div>
