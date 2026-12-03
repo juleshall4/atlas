@@ -23,7 +23,7 @@ export default defineConfig({
 				{ label: "What's new", slug: 'whats-new' },
 				{
 					label: 'Keyboard',
-					items: ['keyboard/swiping', 'keyboard/keys', 'keyboard/your-words', 'keyboard/shortcuts'],
+					items: ['keyboard/swiping', 'keyboard/keys', 'keyboard/your-words', 'keyboard/speech', 'keyboard/shortcuts'],
 				},
 				{ label: 'Audio', items: ['audio/speaker', 'audio/calls'] },
 				{ label: 'Help', items: ['help/problems', 'help/feedback'] },
