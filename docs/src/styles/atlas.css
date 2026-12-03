@@ -530,6 +530,35 @@ site-search button[data-close-modal] {
 	font-size: 1rem;
 }
 
+/* Only the results scroll, so the field, clear and Cancel stay at the top */
+site-search dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+site-search .dialog-frame {
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+site-search .search-container,
+#starlight__search,
+#starlight__search .pagefind-ui,
+#starlight__search .pagefind-ui__form {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+#starlight__search .pagefind-ui__search-input {
+	flex-shrink: 0;
+}
+#starlight__search .pagefind-ui__drawer {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
 /* The results */
 #starlight__search .pagefind-ui__drawer {
 	gap: 0;
@@ -645,5 +674,48 @@ site-search button[data-close-modal] {
 @media (hover: none) {
 	.sl-markdown-content h2 > a[href*='/releases/tag/']::after {
 		opacity: 1;
+	}
+}
+
+/* Search on small screens: the field is the height of the top bar, and results line up with the page margins */
+@media (max-width: 49.99rem) {
+	#starlight__search .pagefind-ui__search-input {
+		height: 3.5rem;
+		padding-left: 3rem;
+		font-size: 1rem;
+	}
+	#starlight__search .pagefind-ui__form::before {
+		top: 1.1875rem;
+		left: var(--sl-content-pad-x);
+	}
+	#starlight__search .pagefind-ui__search-clear {
+		top: 0.75rem;
+	}
+	site-search button[data-close-modal] {
+		height: 3.5rem;
+		padding: 0 var(--sl-content-pad-x);
+		font-size: 0.9375rem;
+	}
+	#starlight__search .pagefind-ui__drawer {
+		padding: 0 0 1rem;
+	}
+	#starlight__search .pagefind-ui__message {
+		padding: 0.75rem var(--sl-content-pad-x) 0.25rem;
+	}
+	#starlight__search .pagefind-ui__results > * + * {
+		margin-top: 0.25rem;
+	}
+	#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+	#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title {
+		padding: 0.5rem var(--sl-content-pad-x);
+	}
+	#starlight__search .pagefind-ui__result-nested {
+		padding: 0.5rem var(--sl-content-pad-x) 0.5rem calc(var(--sl-content-pad-x) + 0.75rem);
+	}
+	#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)) .pagefind-ui__result-link {
+		font-size: 0.9375rem;
+	}
+	#starlight__search .pagefind-ui__result-nested .pagefind-ui__result-link {
+		font-size: 0.9375rem;
 	}
 }
