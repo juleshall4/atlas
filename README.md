@@ -4,17 +4,15 @@
 
 ### Atlas
 
-![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-111111?style=flat-square)
+![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-111111?style=flat-square)
 
 **A toolkit to power up your Unihertz Titan 2 Elite!**
 
 </div>
 
-Atlas is an open-source toolkit for the Unihertz Titan 2 Elite. It currently provides swipe typing and a better keyboard for the physical keys, keyboard shortcuts to open apps and edit text, and better speaker sound. Each feature works independently. You can turn each setting on or off, so you use only the features that you want. More features are in development.
+Atlas is an open-source toolkit for the Unihertz Titan 2 Elite. Each feature works independently. You can turn each setting on or off, so you use only the features that you want. More features are in development.
 
 ## Features
-
-> **About the demos:** The on-screen keyboard is only a preview of your finger. Every feature works on the real keys, in any app.
 
 ### Swipe typing
 
@@ -24,16 +22,19 @@ Atlas is an open-source toolkit for the Unihertz Titan 2 Elite. It currently pro
   <img src="assets/screenshots/saved-words.png" height="290" alt="Saved words list with everyday words Atlas has learned">
 </p>
 
-The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pressing them.
+The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pressing them, on-device with FUTO's models.
 
-- **Swipe recognition:** On-device, powered by FUTO's models.
 - **Alternative words:** Tap another word on the strip to replace a swipe.
-- **Continue after a lift:** A swipe survives your finger briefly leaving the keys.
 - **Tap keys:** Lightly tap chosen keys to type words like "a" and "I" without breaking your swipe flow.
-- **Vibration:** Light haptic feedback as you swipe.
 - **Personal dictionary:** Learns your words, which you can edit, export and import.
 
 > **Languages:** Swipe typing supports only English. Each new language needs its own trained models and a lot of testing, which is a very large task.
+
+### Speech to text
+
+Press Fn twice and speak. Atlas types what you say. It works without the internet, so everything you say stays on your phone.
+
+Download a speech model from the [guide](https://apps.julian-hall.com/atlas/downloads/speech/), then add it in **Keyboard**. Some models understand more than 20 European languages, as well as English.
 
 ### Keyboard
 
@@ -49,18 +50,16 @@ Atlas also improves normal typing on the physical keys, with or without swipe ty
 - **Spelling corrections:** British or American English.
 - **Auto-capitalisation:** Capitals at the start of each sentence.
 - **Auto-punctuation:** Fixes "i" to "I", "dont" to "don't" and stray spaces before punctuation.
-- **Emoji:** Press Sym, with your recent emoji first. Type a word to search, and pick a skin tone in **Keyboard**.
-- **Symbols:** Press Alt for symbols that aren't on the keys.
+- **Your details:** Save up to 3 email addresses and a phone number. Atlas shows them in forms and as you start to type them.
+- **Emoji:** Press Sym, then type a word to search.
 - **Cursor control:** Rest on the space bar, then slide left or right.
-- **Full stop:** Press space twice.
-- **Backlight on touch:** The keyboard light comes on when you slide your finger on the keys outside a text field.
 
 ### Shortcuts
 
 Use the physical keys to open apps and edit text. Set them up in **Shortcuts**.
 
 - **Quick open:** Give each app a letter, then hold Fn and press it to open the app. You can also tap Fn, then press the letter within a second.
-- **Actions:** Hold Alt and press a key: Z to undo, Y to redo, A to select all, C to copy, X to cut, V to paste and Backspace to delete a word. Turn each action on or off in **Keys**.
+- **Actions:** Hold Alt and press a key to undo, redo, copy, cut, paste and more.
 
 ### Audio
 
@@ -73,7 +72,7 @@ Atlas can also make the Titan 2 Elite's loudspeaker sound better. Open **Audio**
   adb shell pm grant com.atlas android.permission.DUMP
   ```
 
-See **Guide** in Atlas for details.
+For details on each feature, read the [guide](https://apps.julian-hall.com/atlas/).
 
 ## Requirements
 
@@ -98,9 +97,11 @@ I recommend that you install Atlas with [Obtainium](https://github.com/ImranR98/
 
 ## Privacy
 
-All data stays on your device. Nobody, including me, can see your data.
+All data stays on your device. Atlas does not connect to the internet. Nobody, including me, can see your data.
 
 Atlas does not learn words from password, email, URL or private fields.
+
+Atlas uses the microphone only for speech to text. It changes your speech to text on your phone and does not keep the recording.
 
 Atlas shows over other apps only to read touches on the Titan 2 keys. It never reads the screen. You can turn off the silent notification that Android shows for this.
 
@@ -126,9 +127,15 @@ Atlas uses these projects:
 - [FUTO Swipe](https://gitlab.futo.org/keyboard/swipe-library): swipe recognition (GPL-3.0)
 - [FUTO Keyboard](https://github.com/futo-org/android-keyboard): word prediction (FUTO Source First)
 - [FUTO Swipe models](https://huggingface.co/futo-org/futo-swipe): swipe typing models (FUTO Model Weights)
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): speech recognition (Apache 2.0)
+- [ONNX Runtime](https://onnxruntime.ai): runs the speech models, part of sherpa-onnx (MIT)
+- [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/): unpacks speech models (Apache 2.0)
 - [AOSP dictionaries](https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/dictionaries/main_en_gb.dict): British English dictionary (Apache 2.0)
 - [Inter](https://github.com/rsms/inter): typeface (SIL Open Font Licence)
+- [Remix Icon](https://github.com/Remix-Design/RemixIcon): icons (Apache 2.0)
+
+Speech model credits are on the [downloads page](https://apps.julian-hall.com/atlas/downloads/speech/).
 
 ## License
 
-This project uses the GNU General Public License v3.0 (GPL-3.0-only). For more data, see the [LICENSE](LICENSE) file.
+This project uses the GNU General Public License v3.0 (GPL-3.0-only). For more information, see the [LICENSE](LICENSE) file.
