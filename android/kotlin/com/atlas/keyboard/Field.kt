@@ -51,6 +51,8 @@ data class Field(
     val starters: Boolean,
     /** Which letters become capitals by themselves. */
     val capitals: Capitals,
+    /** Typed words may be respelled, and look-alikes such as "were" and "we're" swapped. */
+    val corrections: Boolean = false,
     /** The detail the field asks for, such as an email address, which the strip offers from Your details. */
     val detail: Details.Kind? = null,
 ) {
@@ -71,8 +73,11 @@ data class Field(
                 || variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS || detail == Details.Kind.Email
             val address = url || email
             val private = imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0
+            // A search box that narrows a list, where words are often app or contact names.
+            val filter = variation == InputType.TYPE_TEXT_VARIATION_FILTER
+            val noSuggestions = inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0
             // Browsers often give search bars the URL type.
-            val search = url && inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS == 0
+            val search = url && !noSuggestions
             val capitals = when {
                 password || address -> Capitals.None
                 inputType and InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS != 0 -> Capitals.Letters
@@ -80,10 +85,10 @@ data class Field(
                 inputType and InputType.TYPE_TEXT_FLAG_CAP_SENTENCES != 0 -> Capitals.Sentences
                 else -> Capitals.None
             }
-            return Field(words = !password, suggestions = !password && !email && (!url || search),
-                learning = !password && !address && !private,
-                fullStops = !password && !address, starters = search, capitals = capitals,
-                detail = detail)
+            return Field(words = !password, suggestions = !password && !email && (!url || search) && !noSuggestions,
+                learning = !password && !address && !private && !filter && !noSuggestions,
+                fullStops = !password && !address && !filter, starters = search, capitals = capitals,
+                corrections = !password && !address && !filter && !noSuggestions, detail = detail)
         }
     }
 }

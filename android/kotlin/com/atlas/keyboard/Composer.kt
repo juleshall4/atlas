@@ -889,6 +889,10 @@ class Composer(
     /** Once the next word is finished, its fit decides between look-alikes such as "we're" and "were". */
     private fun checkLookAlike() {
         val earlier = awaitingNextWord ?: return
+        if (!field.corrections) {
+            awaitingNextWord = null
+            return
+        }
         val anchor = snapshot()
         val before = anchor.before
         val followed = anchor.selection.end - earlier.snapshot.selection.end
@@ -1165,6 +1169,7 @@ class Composer(
      * Each setting covers its own part: "london" needs auto-capitalisation, "dont" auto-punctuation, "im" both.
      */
     private fun respell(before: String): Pair<String, String>? {
+        if (!field.corrections) return null
         val word = before.takeLastWhile { it.isLetter() || it == '\'' || it == '’' }
         if (word.isEmpty()) return null
         val spelling = SwipeTyping.respell(word)
@@ -1177,7 +1182,7 @@ class Composer(
 
     /** "i." followed by a space is the word "I", not the start of "i.e.". */
     private fun pronounBeforeFullStop(before: String): Pair<String, String>? {
-        if (!before.endsWith("i.") || !autoCapitalise()) return null
+        if (!field.corrections || !before.endsWith("i.") || !autoCapitalise()) return null
         val previous = before.getOrNull(before.length - 3)
         if (previous != null && (previous.isLetterOrDigit() || previous in ".'’")) return null
         return "i." to "I."
