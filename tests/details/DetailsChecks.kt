@@ -61,4 +61,9 @@ fun main() {
     check("digits inside a word offer nothing", typed("abc0770"), null)
     check("finished number offers nothing", typed("0770090012 3"), null)
     check("no phone saved", Details.typed(Details.Saved(emptyList(), ""), "0770") { false }, null)
+
+    // Autosuggestions off offers your details nowhere, forms included.
+    val off = Details.Saved(emails, "07700 900123", autosuggestions = false)
+    check("off offers no emails", off.values(Kind.Email), emptyList<String>())
+    check("off offers no typed phone", Details.typed(off, "call 0770") { false }, null)
 }

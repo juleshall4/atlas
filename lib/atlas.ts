@@ -64,7 +64,7 @@ export type State = {
   callsCommand: string | null;
 };
 
-export type Details = { emails: string[]; phone: string };
+export type Details = { emails: string[]; phone: string; autosuggestions: boolean };
 
 export type Shortcut = { letter: string; app: string; name: string };
 

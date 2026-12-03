@@ -1,6 +1,6 @@
 import { Field, Screen, Section, Toggle, navigate, useAction, useSnapshot } from "ink";
 import keyboard from "../../assets/icons/keyboard.svg";
-import { state, update, type State } from "../../lib/atlas";
+import { saveDetails, state, update, type State } from "../../lib/atlas";
 import { liftLabel } from "./lift";
 import { setupDone, setupLeft } from "./setup";
 import { skinToneLabel } from "./skin-tone";
@@ -17,6 +17,7 @@ const detailsLabel = ({ details: { emails, phone } }: State) => {
 export default function Keyboard() {
   const result = useSnapshot(state);
   const save = useAction(update);
+  const switchDetails = useAction(saveDetails);
   if (result.status !== "ready") return <Screen title="Keyboard" />;
   const settings = result.data;
   const done = setupDone(settings);
@@ -33,7 +34,9 @@ export default function Keyboard() {
       <Field label="Spelling" href="/settings/spelling">{spellingLabel(settings)}</Field>
       <Field label="Emoji skin tone" href="/settings/skin-tone">{skinToneLabel(settings)}</Field>
       <Field label="Your words" href="/settings/data">{wordsLabel(settings)}</Field>
-      <Field label="Your details" href="/settings/details">{detailsLabel(settings)}</Field>
+      <Toggle label="Autosuggestions" value={settings.details.autosuggestions}
+        onChange={autosuggestions => switchDetails.run({ ...settings.details, autosuggestions })} />
+      {settings.details.autosuggestions && <Field label="Your details" href="/settings/details">{detailsLabel(settings)}</Field>}
     </Section>
     <Section title="Swipe typing">
       <Toggle label="Swipe typing" value={settings.swipeTyping}

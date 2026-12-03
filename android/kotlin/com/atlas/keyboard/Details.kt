@@ -7,8 +7,9 @@ import android.text.InputType
 object Details {
     enum class Kind { Email, Phone }
 
-    class Saved(val emails: List<String>, val phone: String) {
-        fun values(kind: Kind) = when (kind) {
+    /** With [autosuggestions] off, the strip offers none of them anywhere. */
+    class Saved(val emails: List<String>, val phone: String, val autosuggestions: Boolean = true) {
+        fun values(kind: Kind) = if (!autosuggestions) emptyList() else when (kind) {
             Kind.Email -> emails
             Kind.Phone -> listOf(phone)
         }.filter { it.isNotEmpty() }
@@ -53,6 +54,7 @@ object Details {
      * case, and must be more than the start of a word ([startsWord]), so "jule" does not offer jules@example.com.
      */
     fun typed(saved: Saved, before: String, startsWord: (String) -> Boolean): Typed? {
+        if (!saved.autosuggestions) return null
         phone(saved.phone, before)?.let { return it }
         val start = before.takeLastWhile { !it.isWhitespace() && it !in OPENING }
         if (start.length < 2) return null
@@ -83,7 +85,7 @@ object Details {
     fun saved(context: Context): Saved {
         val preferences = preferences(context)
         return Saved(preferences.getString(EMAILS, "").orEmpty().split("\n").filter { it.isNotEmpty() },
-            preferences.getString(PHONE, "").orEmpty())
+            preferences.getString(PHONE, "").orEmpty(), preferences.getBoolean(AUTOSUGGESTIONS, true))
     }
 
     fun save(context: Context, details: Saved) {
@@ -92,6 +94,7 @@ object Details {
         preferences(context).edit()
             .putString(EMAILS, emails.joinToString("\n"))
             .putString(PHONE, clean(details.phone))
+            .putBoolean(AUTOSUGGESTIONS, details.autosuggestions)
             .apply()
     }
 
@@ -102,4 +105,5 @@ object Details {
 
     private const val EMAILS = "emails"
     private const val PHONE = "phone"
+    private const val AUTOSUGGESTIONS = "autosuggestions"
 }
