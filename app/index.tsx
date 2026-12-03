@@ -1,4 +1,4 @@
-import { Field, Row, Screen, Section, useSnapshot } from "ink";
+import { Field, Screen, Section, useSnapshot } from "ink";
 import { arrowOutward } from "ink/icons";
 import { markNotesSeen, state } from "../lib/atlas";
 import { hasReleaseNotes } from "../lib/release-notes";
@@ -9,7 +9,7 @@ export default function Home() {
   if (result.status !== "ready") return <Screen title="Atlas" />;
   const { version, whatsNew } = result.data;
   if (whatsNew && hasReleaseNotes(version)) return <WhatsNew version={version} onClose={() => void markNotesSeen()} />;
-  return <Screen title="Atlas">
+  return <Screen title="Atlas" rightAction={{ icon: arrowOutward, label: "View guide", url: "https://atlas.julian-hall.com" }}>
     <Section title="Features">
       <Field label="Keyboard" href="/settings/keyboard" />
       <Field label="Shortcuts" href="/settings/shortcuts" />
@@ -17,7 +17,6 @@ export default function Home() {
       <Field label="Display" href="/settings/display" />
     </Section>
     <Section title="Help">
-      <Row title="Guide" endIcon={arrowOutward} url="https://atlas.julian-hall.com" />
       <Field label="Send feedback" href="/settings/feedback" />
       <Field label="About" href="/settings/about" />
     </Section>
