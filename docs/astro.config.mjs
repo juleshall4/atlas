@@ -30,7 +30,9 @@ export default defineConfig({
 							items: [
 								'atlas/keyboard/swiping',
 								'atlas/keyboard/keys',
+								'atlas/keyboard/emoji',
 								'atlas/keyboard/your-words',
+								'atlas/keyboard/your-details',
 								'atlas/keyboard/speech',
 								'atlas/keyboard/shortcuts',
 							],
