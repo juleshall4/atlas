@@ -162,7 +162,7 @@ export async function transferLearning(mode: "import" | "export") {
 }
 
 /** Where the speech models can be downloaded. */
-export const speechPage = "https://atlas.julian-hall.com/keyboard/speech/#download-a-model";
+export const speechPage = "https://apps.julian-hall.com/atlas/downloads/speech/";
 
 /** Opens the file picker for a downloaded speech model. Atlas adds the selected file in the background. */
 export async function addSpeechModel() {

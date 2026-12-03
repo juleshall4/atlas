@@ -1,0 +1,28 @@
+---
+title: Speech to text
+description: Models that let Atlas turn what you say into text, on your phone.
+---
+
+import DownloadList from '../../../../components/DownloadList.astro';
+import speech from '../../../../data/speech.json';
+
+export const rows = (section) => speech.sections[section].map(([detail, id]) => {
+	const { url, ...model } = speech.models[id];
+	return { ...model, detail, href: url };
+});
+
+To use a model, [add it to Atlas](/atlas/keyboard/speech/#add-a-model).
+
+## English
+
+<DownloadList items={rows('english')} />
+
+## French, German or Spanish
+
+<DownloadList items={rows('french')} />
+
+## Other languages
+
+<DownloadList items={rows('european')} />
+
+Moondream Parakeet Ultra also understands Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Swedish and Ukrainian.

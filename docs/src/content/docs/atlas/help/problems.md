@@ -1,6 +1,6 @@
 ---
 title: Problems
-description: What to do when the keyboard or a shortcut does not work as you expect.
+description: What to do when the keyboard, a shortcut or speech to text does not work as you expect.
 ---
 
 ## The keyboard does not work properly
@@ -19,10 +19,18 @@ The Sym key may be set to do something else. In the phone's Settings, open **Sho
 
 Check that **Quick open** is on in **Shortcuts**, and that the letter is given to that app in **Apps**. If **Shortcuts** shows **Finish setup**, select it and turn on Atlas in Accessibility.
 
-## A notification catches my swipes
+## A notification catches your swipes
 
-Turn on Atlas in Accessibility. Then swipes on the top row of keys go to the keyboard, not to the notification. Open **Keyboard** and select **Finish setup** to do this.
+Open **Keyboard**, select **Finish setup** and turn on Atlas in Accessibility. Swipes on the top row then go to the keyboard, not the notification.
+
+## Pressing Fn twice does not start speech to text
+
+Check that **Speech to text** is on in **Keyboard** and that it has a model. If you see **Allow microphone**, select it.
+
+Press Fn twice within half a second. A slower second press counts as a new press.
+
+If Atlas has just updated, touch the text field again, then press Fn twice.
 
 ## Something else is wrong
 
-[Send feedback](/help/feedback/) and say what you did and what happened.
+[Send feedback](/atlas/help/feedback/) and say what you did and what happened.

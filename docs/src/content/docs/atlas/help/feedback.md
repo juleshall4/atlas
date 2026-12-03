@@ -1,6 +1,7 @@
 ---
 title: Send feedback
-description: Report a problem or suggest an idea. Every message is read.
+description: Report a problem or suggest an idea. I read every message.
+next: false
 ---
 
 ## From Atlas

@@ -126,7 +126,7 @@ Do not use "click" for something on the screen. Use "click" only for the physica
 - Use "to" in ranges, not a dash: "2 to 5 seconds".
 - Dates have no ordinal and no comma: "14 November 2026".
 - Times use the 12-hour clock: "5:30pm", "midday", "midnight".
-- Put no space between a number and an abbreviated unit: "500ms", "50%".
+- Put a space between a number and an abbreviated unit: "500 ms". Percentages have no space: "50%".
 - Spell out "first" to "ninth". Use "10th" and above.
 
 ## Punctuation and spelling
