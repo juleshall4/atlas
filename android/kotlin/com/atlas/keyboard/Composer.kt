@@ -1158,6 +1158,12 @@ class Composer(
         val lastWord = TypedPredictions.prefix(before.dropLast(1))
         val trailingSpace = before.endsWith(" ") && lastWord.isNotEmpty() && !words.known(lastWord)
         val context = if (trailingSpace) before.dropLast(1) else before
+        // Letters after a digit or symbol, as in "jules4" or "name@", are part of something that is not a word.
+        val wordStart = context.getOrNull(context.length - TypedPredictions.prefix(context).length - 1)
+        if (wordStart != null && (wordStart.isDigit() || wordStart in NOT_WORD)) {
+            show(emptyList())
+            return
+        }
         val current = epoch
         completion?.set(true)
         val cancelled = AtomicBoolean(false)
@@ -1216,6 +1222,8 @@ class Composer(
         /** How many characters typed after the next word a late look-alike swap still allows. */
         private const val MAX_SWAP_DELAY = 64
         private const val PREDICTION_DELAY_MILLIS = 60L
+        /** Symbols that join letters into something other than a word. A hyphen still joins words. */
+        private const val NOT_WORD = "@_+#=&%$*~^|\\/"
         private val STARTERS = listOf("What", "How", "Where")
         private const val MAX_REMEMBERED = 1000
         /** Characters that end a word, so a swiped word right before one needs no space after it. */
