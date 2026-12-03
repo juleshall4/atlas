@@ -25,6 +25,8 @@ for (const entry of entries) {
 }
 ---
 
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
 <nav class="atlas-sidebar" aria-label={app ? `${app.name} guide` : 'Guide'}>
 	{
 		blocks.map((block) => (
@@ -43,8 +45,6 @@ for (const entry of entries) {
 		))
 	}
 </nav>
-
-<div class="md:sl-hidden"><MobileMenuFooter /></div>
 
 <style>
 	.atlas-sidebar {

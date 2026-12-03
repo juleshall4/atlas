@@ -1,32 +1,15 @@
 ---
-import { appFor, sponsor } from '../apps';
-
-// The top bar has no room for these links on very small screens, so the menu shows them.
-const current = appFor(Astro.url.pathname);
+import AppLinks from './AppLinks.astro';
 ---
 
-<nav class="links" aria-label="Links">
-	{current && <a href={`${current.github}/releases/latest`}>Download</a>}
-	<a href={current?.github ?? 'https://github.com/juleshall4'}>GitHub</a>
-	<a href={sponsor}>Sponsor</a>
-</nav>
+<!-- Small screens: Sponsor, Download and GitHub sit at the top of the menu, as the top bar has no room. -->
+<div class="menu-links">
+	<AppLinks labelled />
+</div>
 
 <style>
-	.links {
-		display: flex;
-		gap: 1.75rem;
-		/* Line up with the sidebar links above. */
-		padding: 1rem 0.5rem;
-		border-top: 1px solid var(--sl-color-hairline);
-	}
-	.links a {
-		color: var(--sl-color-gray-2);
-		text-decoration: none;
-	}
-	/* From this width the top bar shows them as icons. */
-	@media (min-width: 24rem) {
-		.links {
-			display: none;
-		}
+	.menu-links {
+		padding: 0.75rem 0 1rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
 	}
 </style>
