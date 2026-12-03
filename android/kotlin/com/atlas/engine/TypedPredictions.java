@@ -79,6 +79,13 @@ public final class TypedPredictions {
         return Arrays.binarySearch(words, word.toLowerCase(Locale.ROOT).replace('\u2019', '\'')) >= 0;
     }
 
+    /** Whether any word starts with {@code prefix}, as "jule" starts "jules". */
+    boolean startsWord(String prefix) {
+        String lower = prefix.toLowerCase(Locale.ROOT).replace('\u2019', '\'');
+        int index = lowerBound(lower);
+        return index < words.length && words[index].startsWith(lower);
+    }
+
     private double frequency(String word) {
         int index = Arrays.binarySearch(words, word);
         return index < 0 ? 0 : frequencies[index];

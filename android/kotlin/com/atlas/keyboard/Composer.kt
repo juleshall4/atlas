@@ -39,6 +39,8 @@ interface Words {
     fun lookAlike(context: String, word: String, next: String, typed: Boolean, result: (String?) -> Unit)
     fun allowed(word: String): Boolean
     fun known(word: String): Boolean
+    /** Whether a dictionary or saved word starts with [prefix]. */
+    fun startsWord(prefix: String): Boolean
     fun typed(word: String, rememberCase: Boolean = true)
     /** Takes back the last [typed] use, because the user deleted that word. */
     fun untyped(word: String)

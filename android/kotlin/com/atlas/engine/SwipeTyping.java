@@ -288,6 +288,13 @@ public final class SwipeTyping {
         return Arrays.stream(wordView.words).anyMatch(word::equalsIgnoreCase);
     }
 
+    /** Whether a dictionary or saved word starts with {@code prefix}. */
+    public boolean startsWord(String prefix) {
+        TypedPredictions predictions = typedPredictions;
+        if (predictions != null && predictions.startsWord(prefix)) return true;
+        return Arrays.stream(wordView.words).anyMatch(word -> word.regionMatches(true, 0, prefix, 0, prefix.length()));
+    }
+
     public void setWordBlocked(String word, boolean blocked, OperationCallback callback) {
         worker.execute(() -> {
             String failure = null;
