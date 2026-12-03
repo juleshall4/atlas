@@ -17,9 +17,7 @@ Atlas is an open-source toolkit for the Unihertz Titan 2 Elite. Each feature wor
 ### Swipe typing
 
 <p align="center">
-  <img src="assets/demo.gif" height="290" alt="Swiping across the Titan 2 Elite's physical keys to type">
-  <img src="assets/demos/swipe.gif" height="290" alt="Swiping 'What a time to be alive' across the keys, with a light tap for 'a'">
-  <img src="assets/screenshots/saved-words.png" height="290" alt="Saved words list with everyday words Atlas has learned">
+  <img src="assets/panels/swipe.gif" width="100%" alt="Swiping on the Titan 2 Elite's physical keys, swiping 'What a time to be alive' in Atlas, and the saved words list">
 </p>
 
 The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pressing them, on-device with FUTO's models.
@@ -33,7 +31,7 @@ The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pr
 ### Speech to text
 
 <p align="center">
-  <img src="assets/demos/speech.gif" height="290" alt="Pressing Fn twice, speaking while a waveform moves in the strip, then 'Running ten minutes late, see you at the station.' appears">
+  <img src="assets/panels/speech.gif" width="100%" alt="Pressing Fn twice, speaking while a waveform moves in the strip, then 'Running ten minutes late, see you at the station.' appears">
 </p>
 
 Press Fn twice and speak. Atlas types what you say. It works without the internet, so everything you say stays on your phone.
@@ -43,13 +41,7 @@ Download a speech model from the [guide](https://apps.julian-hall.com/atlas/down
 ### Keyboard
 
 <p align="center">
-  <img src="assets/demos/typing.gif" height="290" alt="Typing 'i dont think pineapple belongs on pizza' with corrections, suggestions and a double-space full stop">
-  <img src="assets/demos/details.gif" height="290" alt="Typing 'Email me at sam.' and touching the saved email address in the strip, then typing '0770' and touching the saved phone number">
-</p>
-
-<p align="center">
-  <img src="assets/demos/emoji.gif" height="290" alt="Pressing Sym, swiping down to hands and across two pages to add 🤙 to 'Call me later'">
-  <img src="assets/demos/cursor.gif" height="290" alt="Moving the cursor with the space bar to add a word mid-sentence">
+  <img src="assets/panels/keyboard.gif" width="100%" alt="Typing with corrections and suggestions, touching saved details in the strip, and adding an emoji with Sym">
 </p>
 
 Atlas also improves normal typing on the physical keys, with or without swipe typing.
@@ -60,14 +52,18 @@ Atlas also improves normal typing on the physical keys, with or without swipe ty
 - **Auto-punctuation:** Fixes "i" to "I", "dont" to "don't" and stray spaces before punctuation.
 - **Auto-suggestions:** Save up to 3 email addresses and a phone number. Atlas suggests them in forms and as you start to type them.
 - **Emoji:** Press Sym, then type a word to search.
-- **Cursor control:** Rest on the space bar, then slide left or right.
 
 ### Shortcuts
+
+<p align="center">
+  <img src="assets/panels/shortcuts.gif" width="100%" alt="Moving the cursor with the space bar, then deleting a word, selecting all, cutting and pasting with Alt">
+</p>
 
 Use the physical keys to open apps and edit text. Set them up in **Shortcuts**.
 
 - **Quick open:** Give each app a letter, then hold Fn and press it to open the app. You can also tap Fn, then press the letter within a second.
 - **Actions:** Hold Alt and press a key to undo, redo, copy, cut, paste and more.
+- **Cursor control:** Rest on the space bar, then slide left or right.
 
 ### Audio
 
