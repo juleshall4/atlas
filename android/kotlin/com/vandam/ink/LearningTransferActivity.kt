@@ -10,15 +10,21 @@ import android.os.ResultReceiver
 import android.view.Gravity
 import android.widget.TextView
 import com.atlas.engine.SwipeTyping
+import com.atlas.speech.SpeechModelImport
 
-/** Owns the Android file picker's result and keeps its document grant alive during the transfer. */
+/**
+ * Owns the Android file picker's result and keeps its document grant alive during the transfer. It exports or
+ * imports learned words, or adds a downloaded speech model.
+ */
 class LearningTransferActivity : Activity() {
     private val exporting get() = intent.getBooleanExtra(EXPORTING, false)
+    private val speech get() = intent.getBooleanExtra(SPEECH, false)
 
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (speech) setTheme(android.R.style.Theme_Translucent_NoTitleBar)
         super.onCreate(savedInstanceState)
-        setContentView(TextView(this).apply {
+        if (!speech) setContentView(TextView(this).apply {
             gravity = Gravity.CENTER
             text = if (exporting) "Exporting words…" else "Importing words…"
         })
@@ -47,6 +53,10 @@ class LearningTransferActivity : Activity() {
             complete(false, "Could not open the selected file.")
             return
         }
+        if (speech) {
+            if (!SpeechModelImport.start(applicationContext, uri) { complete(true) }) complete(false)
+            return
+        }
         val typing = SwipeTyping.get(this)
         if (exporting) typing.exportConfig(uri) { complete(it == null, it) }
         else typing.importConfig(uri) { complete(it == null, it) }
@@ -64,16 +74,18 @@ class LearningTransferActivity : Activity() {
         private const val PICK_DOCUMENT = 1
         private const val RECEIVER = "receiver"
         private const val EXPORTING = "exporting"
+        private const val SPEECH = "speech"
         private const val ERROR = "error"
 
-        internal fun start(activity: Activity, exporting: Boolean, complete: (Boolean, String?) -> Unit) {
+        /** [speech] picks a downloaded speech model instead of a backup. */
+        internal fun start(activity: Activity, exporting: Boolean, complete: (Boolean, String?) -> Unit, speech: Boolean = false) {
             val receiver = object : ResultReceiver(Handler(Looper.getMainLooper())) {
                 override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
                     complete(resultCode == RESULT_OK, resultData?.getString(ERROR))
                 }
             }
             activity.startActivity(Intent(activity, LearningTransferActivity::class.java)
-                .putExtra(EXPORTING, exporting).putExtra(RECEIVER, receiver))
+                .putExtra(EXPORTING, exporting).putExtra(SPEECH, speech).putExtra(RECEIVER, receiver))
         }
     }
 }
