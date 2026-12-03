@@ -45,7 +45,7 @@ html {
 	--sl-text-h1: 2.25rem;
 	--sl-text-h2: 1.375rem;
 	--sl-text-h3: 1.125rem;
-	--sl-mobile-toc-height: 3.75rem;
+	--sl-mobile-toc-height: 3rem;
 	--sl-line-height: 1.6;
 	--sl-content-width: 46rem;
 	--sl-nav-height: 4.5rem;
@@ -293,32 +293,74 @@ site-search button[data-open-modal]::before {
 	display: none;
 }
 
-/* On this page on small screens: one full-width row under the top bar */
+/* On this page on small screens: a full-width row under the top bar. The whole row opens the list.
+ * It shows the section you're reading, and a chevron that points down when closed and up when open. */
 mobile-starlight-toc nav {
-	border-top-color: var(--sl-color-hairline);
+	border-top: 0;
+	border-bottom: 1px solid var(--sl-color-hairline);
 }
 mobile-starlight-toc summary {
-	padding: 0.5rem var(--sl-content-pad-x);
-	border-bottom-color: var(--sl-color-hairline);
+	gap: 0.75rem;
+	padding: 0 var(--sl-content-pad-x);
+	border-bottom: 0;
+	cursor: pointer;
+	font-size: 0.9375rem;
+	user-select: none;
 }
 mobile-starlight-toc .toggle {
-	flex: 1;
-	padding: 0.625rem 0.75rem 0.625rem 1rem;
-	border-color: #2c2c2e;
-	color: #ffffff;
-	font-size: 0.9375rem;
-	font-weight: 500;
+	display: contents;
+	color: var(--sl-color-gray-2);
 }
 mobile-starlight-toc .display-current {
+	min-width: 0;
+	color: #ffffff;
+	font-weight: 500;
+}
+/* At the top of the page there is no section yet */
+mobile-starlight-toc:has(a[href='#_top'][aria-current='true']) .display-current {
 	display: none;
 }
+mobile-starlight-toc .caret {
+	order: 1;
+	width: 1.25rem;
+	height: 1.25rem;
+	flex-shrink: 0;
+	margin-left: auto;
+	color: var(--sl-color-gray-2);
+	transform: rotate(90deg);
+	transition: transform 0.2s ease;
+}
+mobile-starlight-toc details[open] .caret {
+	transform: rotate(-90deg);
+}
+mobile-starlight-toc details[open] summary {
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+/* The list: full width, with rows tall enough to touch easily */
+mobile-starlight-toc .dropdown {
+	/* Short screens like the Titan 2 Elite's: use the height down to near the bottom */
+	max-height: calc(100dvh - var(--sl-nav-height) - var(--sl-mobile-toc-height) - 1rem);
+	margin-top: 0;
+	border: 0;
+	background: #000000;
+	box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.8);
+}
+mobile-starlight-toc .dropdown ul {
+	padding: 0;
+}
+mobile-starlight-toc .dropdown li + li {
+	border-top: 1px solid var(--sl-color-hairline);
+}
 mobile-starlight-toc .dropdown a {
+	padding-block: 0.5rem;
 	padding-inline: var(--sl-content-pad-x);
 	color: var(--sl-color-gray-2);
 	font-size: 1rem;
+	line-height: 1.5rem;
 }
 mobile-starlight-toc .dropdown a[aria-current='true'] {
 	color: #ffffff;
+	font-weight: 500;
 }
 
 /* Menu button: the same size as the search icon */
