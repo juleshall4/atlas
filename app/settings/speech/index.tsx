@@ -34,7 +34,8 @@ export default function SpeechModelPage() {
   if (result.status !== "ready") return <Screen title="Model" />;
   const settings = result.data;
   const installed = settings.speechModels.filter(({ installed }) => installed).map(({ id, name }) => ({ value: id, label: name }));
-  return <Screen title="Model">
+  // Once a model is added, this is the last setting before speaking.
+  return <Screen title="Model" subtitle={settings.speechModel ? "To speak, press Fn twice in a text field." : undefined}>
     {installed.length > 0 && <SettingsChoices value={settings.speechModel ?? ""} options={installed}
       onChange={speechModel => save.run({ speechModel })} />}
     <Section title="More models">
