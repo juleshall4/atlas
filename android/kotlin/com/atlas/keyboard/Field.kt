@@ -53,6 +53,8 @@ data class Field(
     val capitals: Capitals,
     /** Typed words may be respelled, and look-alikes such as "were" and "we're" swapped. */
     val corrections: Boolean = false,
+    /** A number, phone, date or time field, where letter keys type their Alt character without Alt. */
+    val numbers: Boolean = false,
     /** The detail the field asks for, such as an email address, which the strip offers from Your details. */
     val detail: Details.Kind? = null,
 ) {
@@ -62,7 +64,12 @@ data class Field(
 
         fun of(inputType: Int, imeOptions: Int, hint: CharSequence? = null): Field {
             val detail = Details.kind(inputType, hint)
-            if (inputType and InputType.TYPE_MASK_CLASS != InputType.TYPE_CLASS_TEXT) return None.copy(detail = detail)
+            when (inputType and InputType.TYPE_MASK_CLASS) {
+                InputType.TYPE_CLASS_TEXT -> {}
+                InputType.TYPE_CLASS_NUMBER, InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_DATETIME ->
+                    return None.copy(numbers = true, detail = detail)
+                else -> return None.copy(detail = detail)
+            }
             val variation = inputType and InputType.TYPE_MASK_VARIATION
             val password = variation == InputType.TYPE_TEXT_VARIATION_PASSWORD
                 || variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD

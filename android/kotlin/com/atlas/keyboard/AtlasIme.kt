@@ -647,7 +647,7 @@ class AtlasIme : InputMethodService() {
                     modifiers.useHeld()
                 }
                 else -> {
-                    val typed = event.getUnicodeChar(event.metaState or modifiers.metaState)
+                    val typed = event.getUnicodeChar(typingMeta(event))
                     if (typed <= 0 || !Character.isValidCodePoint(typed) || Character.isISOControl(typed)) return
                     composer.type(String(Character.toChars(typed)), shifted = modifiers.shift == Modifiers.Level.Once)
                     modifiers.consume()
@@ -858,7 +858,7 @@ class AtlasIme : InputMethodService() {
             KeyEvent.KEYCODE_SPACE -> { composer.space(event.repeatCount > 0, event.eventTime); modifiers.useHeld() }
             KeyEvent.KEYCODE_TAB -> { modifiers.useHeld(); command(event) }
             else -> {
-                val typed = event.getUnicodeChar(event.metaState or modifiers.metaState)
+                val typed = event.getUnicodeChar(typingMeta(event))
                 val dead = typed and KeyCharacterMap.COMBINING_ACCENT != 0
                 if (dead || deadKeyPending || typed <= 0 || !Character.isValidCodePoint(typed) || Character.isISOControl(typed)) {
                     val textKey = dead || typed > 0 && Character.isValidCodePoint(typed) && !Character.isISOControl(typed)
@@ -875,6 +875,13 @@ class AtlasIme : InputMethodService() {
             }
         }
         return true
+    }
+
+    /** In number, phone, date and time fields, letter keys type their Alt character, such as 1 on W, without Alt. */
+    private fun typingMeta(event: KeyEvent): Int {
+        val meta = event.metaState or modifiers.metaState
+        if (!field.numbers || event.keyCode !in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z) return meta
+        return meta and (KeyEvent.META_SHIFT_MASK or KeyEvent.META_CAPS_LOCK_ON).inv() or KeyEvent.META_ALT_ON
     }
 
     /** The keyboard has no Ctrl key, so holding Alt with a shortcut letter sends Ctrl with it. */
