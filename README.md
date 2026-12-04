@@ -14,6 +14,21 @@ Atlas is an open-source toolkit for the Unihertz Titan 2 Elite. Each feature wor
 
 ## Features
 
+### Keyboard
+
+<p align="center">
+  <img src="assets/panels/keyboard.gif" width="100%" alt="Typing with corrections and suggestions, touching saved details in the strip, and adding an emoji with Sym">
+</p>
+
+Atlas also improves normal typing on the physical keys, with or without swipe typing.
+
+- **Word suggestions:** Suggestions as you type, and predictions for the next word.
+- **Spelling corrections:** British or American English.
+- **Auto-capitalisation:** Capitals at the start of each sentence.
+- **Auto-punctuation:** Fixes "i" to "I", "dont" to "don't" and stray spaces before punctuation.
+- **Auto-suggestions:** Save up to 3 email addresses and a phone number. Atlas suggests them in forms and as you start to type them.
+- **Emoji:** Press Sym, then type a word to search.
+
 ### Swipe typing
 
 <p align="center">
@@ -37,21 +52,6 @@ The Titan 2 Elite's keys double as a touchpad, so you can swipe words without pr
 Press Fn twice and speak. Atlas types what you say. It works without the internet, so everything you say stays on your phone.
 
 Download a speech model from the [guide](https://apps.julian-hall.com/atlas/downloads/speech/), then add it in **Keyboard**. Some models understand more than 20 European languages, as well as English.
-
-### Keyboard
-
-<p align="center">
-  <img src="assets/panels/keyboard.gif" width="100%" alt="Typing with corrections and suggestions, touching saved details in the strip, and adding an emoji with Sym">
-</p>
-
-Atlas also improves normal typing on the physical keys, with or without swipe typing.
-
-- **Word suggestions:** Suggestions as you type, and predictions for the next word.
-- **Spelling corrections:** British or American English.
-- **Auto-capitalisation:** Capitals at the start of each sentence.
-- **Auto-punctuation:** Fixes "i" to "I", "dont" to "don't" and stray spaces before punctuation.
-- **Auto-suggestions:** Save up to 3 email addresses and a phone number. Atlas suggests them in forms and as you start to type them.
-- **Emoji:** Press Sym, then type a word to search.
 
 ### Shortcuts
 
