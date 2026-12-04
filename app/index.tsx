@@ -9,7 +9,7 @@ export default function Home() {
   if (result.status !== "ready") return <Screen title="Atlas" />;
   const { version, whatsNew } = result.data;
   if (whatsNew && hasReleaseNotes(version)) return <WhatsNew version={version} onClose={() => void markNotesSeen()} />;
-  return <Screen title="Atlas" rightAction={{ icon: arrowOutward, label: "View guide", url: "https://atlas.julian-hall.com" }}>
+  return <Screen title="Atlas" rightAction={{ icon: arrowOutward, label: "View guide", url: "https://apps.julian-hall.com/atlas/" }}>
     <Section title="Features">
       <Field label="Keyboard" href="/settings/keyboard" />
       <Field label="Shortcuts" href="/settings/shortcuts" />
