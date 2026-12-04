@@ -56,7 +56,7 @@ Atlas also improves normal typing on the physical keys, with or without swipe ty
 ### Shortcuts
 
 <p align="center">
-  <img src="assets/panels/shortcuts.gif" width="100%" alt="Moving the cursor with the space bar, then deleting a word, selecting all, cutting and pasting with Alt">
+  <img src="assets/panels/shortcuts.gif" width="100%" alt="Moving the cursor with the space bar, editing text with Alt shortcuts, and typing a degree sign from the Alt symbols on the strip">
 </p>
 
 Use the physical keys to open apps and edit text. Set them up in **Shortcuts**.
@@ -64,6 +64,7 @@ Use the physical keys to open apps and edit text. Set them up in **Shortcuts**.
 - **Quick open:** Give each app a letter, then hold Fn and press it to open the app. You can also tap Fn, then press the letter within a second.
 - **Actions:** Hold Alt and press a key to undo, redo, copy, cut, paste and more.
 - **Cursor control:** Rest on the space bar, then slide left or right.
+- **Symbols:** Press Alt twice, then touch a symbol on the strip. Swipe sideways on the keys for more.
 
 ### Audio
 
