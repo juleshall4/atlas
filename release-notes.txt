@@ -1,35 +1,22 @@
-# 2.0.0
+# 2.1.0
 
 ## App
-- Quick open: Hold Fn and push a letter to open an app.
-- Actions: Hold Alt and push a key to undo, redo, copy, cut, paste or select all.
-- Home: The home screen shows Keyboard, Shortcuts and Audio. You can use Atlas before setup is complete.
-- Emoji search: Push Sym and type a word to find an emoji.
-- Audio: Atlas makes the phone speaker sound better for media and app calls.
+- Speech to text: Push Fn twice and speak. Atlas types what you say.
+- Your details: Save your email addresses and phone number. Atlas offers them as you type.
+- Light mode: Choose light or dark in Appearance.
 
 ## New
-- Quick open: Hold Fn and push a letter to open an app. Or push Fn, then push the letter in 1 second. To set a letter, open Shortcuts, then Apps. Select an app and push a letter. To remove the letter, select the app and push Backspace. A letter opens only one app. To give it to a different app, first remove it from the app that has it. To open apps with no animation, set Animation to off. Quick open is off at the start. To use it, open Shortcuts and set Quick open to on.
-- Actions: Push and hold Alt, then push a key. Z is undo. Y is redo. A selects all text. C is copy. X is cut. V is paste. Backspace deletes a word. Only Delete word is on at the start. To turn an action on or off, open Shortcuts, then Keys. When an action is off, a held Alt and its key type a symbol.
-- Emoji search: Push Sym, then type a word, for example "pizza". The strip shows the emoji that match. Push Enter to type the first emoji, or touch an emoji. When Sym is locked, the strip stays open for the next search. If no emoji match, the space bar and Enter type your words as text.
-- Skin tone: To change the skin tone of emoji with hands and people, open Keyboard, then Skin tone.
-- Keyboard light: When you slide your finger on the keys outside a text field, the keyboard light comes on. This is off at the start. To use it, open Keyboard and set Backlight on touch to on.
-- Audio: The phone speaker can sound thin and distort at high volume. Atlas makes it sound fuller and clearer for music, video and games. Open Audio and set Better media to on. Headphones and Bluetooth do not change. To make voices clearer in WhatsApp and other app calls, open Audio and do the step below Clearer calls.
+- Speech to text: Add a speech model in Keyboard, then push Fn twice and speak. It works without the internet.
+- Your details: Save up to 3 email addresses and a phone number in Keyboard. The strip offers them as you type.
+- Light mode: Choose light or dark in Display, then Appearance.
+- Number fields: Letter keys type numbers without Alt.
 
 ## Changed
-- Sym: When Sym is on, letters find emoji. Backspace with no search closes the emoji.
-- Home: The home screen shows Keyboard, Shortcuts and Audio, and Help below them. Setup does not block the app. When setup is not complete, Finish setup shows in Keyboard, Quick open and Actions. Each shows only the steps that it needs. Quick open does not need Atlas as your keyboard.
-- Preview: To try the keyboard, open Keyboard and touch the keyboard icon at the top.
-- Text size: All settings use the same text size.
-- Names: Slip recovery period is now Continue after a lift. Swipe vibration is now Vibration.
-- Fn: Fn is always the key to open apps. The Hyper key setting is removed.
-- Tap keys: When swipe typing is off, tap keys do not type.
-- Vibration: This setting changes only swipe and tap key vibration. Atlas always vibrates when you start the cursor, move it or select a suggestion. To stop all vibration, set Touch feedback to off in Android settings.
-- Continue after a lift: This setting changes only swipe typing. Cursor control always continues after a lift of 90 ms or less.
+- Capitals: Fields for names start each word with a capital.
+- Names: Skin tone is now Emoji skin tone.
 
 ## Fixed
-- Notifications: When a notification shows at the top of the screen, your swipes go to the keyboard. Before, the notification got swipes that started on the top row of keys. Atlas must be on in Accessibility for this fix.
-- Saved words: When you save a word with a double letter, such as "supp", the strip continues to show the word that you swiped before.
-- Double letters: When you swipe a common word with a double letter, such as "coffee", Atlas finds the word more often.
-- Swipe end: Atlas gives more importance to the key where your swipe stops.
-- Delete a word: Only a held Alt with Backspace deletes a word. A tapped or locked Alt with Backspace deletes one letter.
-- Keyboard: When swipe typing is off, Keyboard does not show Tap keys, Vibration and Continue after a lift. When Quick open is off, Shortcuts does not show its settings.
+- Capital I: Push i, then swipe a word, and Atlas types I.
+- Saved words: Atlas no longer saves a word with a capital only because it started a sentence.
+- Numbers: After a number typed with Alt, the strip no longer suggests words as if you started a new line.
+- Theme: The strip and cursor stay put when you change the theme.
